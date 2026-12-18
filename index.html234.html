@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 2 • Town Mouse & Country Mouse (pp. 40–41) — Яркая версия</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', 'Trebuchet MS', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #ff0080 0%, #ff8c00 25%, #ffd700 50%, #00e676 75%, #00b0ff 100%);
+    background-size: 200% 200%;
+    min-height: 100vh;
+    color: #1a103c;
+    padding: 14px;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  /* HERO / HEADER */
+  .header-card {
+    background: linear-gradient(145deg, #ffffff 0%, #fff0f6 50%, #f0f9ff 100%);
+    border-radius: 28px;
+    padding: 18px 22px;
+    box-shadow: 0 14px 32px rgba(109, 40, 217, 0.35), 0 0 0 4px #ffeb3b;
+    border: 4px solid #ff1744;
+    margin-bottom: 18px;
+  }
+  .title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .title-box h1 {
+    margin: 0;
+    font-size: 1.65rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, #ff1744, #ff6d00, #aa00ff, #0091ea);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 10px rgba(255, 23, 68, 0.12);
+  }
+  .title-box p {
+    margin: 4px 0 0;
+    font-size: 0.98rem;
+    color: #4a148c;
+    font-weight: 800;
+  }
+  .star-panel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #ffea00 0%, #ff9100 100%);
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: 3px solid #ffffff;
+    box-shadow: 0 6px 16px rgba(255, 145, 0, 0.45);
+    font-weight: 900;
+    font-size: 1.15rem;
+    color: #3e1f00;
+  }
+
+  .progress-wrap {
+    margin-top: 14px;
+    background: #ede7f6;
+    border-radius: 999px;
+    height: 22px;
+    overflow: hidden;
+    border: 3px solid #7c4dff;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.15);
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00e676, #00b0ff, #d500f9, #ff1744, #ffea00);
+    transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .btn {
+    border: 3px solid #ffffff;
+    border-radius: 16px;
+    padding: 10px 16px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.14s, box-shadow 0.14s;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #ffffff;
+    box-shadow: 0 5px 14px rgba(0,0,0,0.2);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: scale(0.95); }
+  .btn-music { background: linear-gradient(135deg, #7c4dff, #d500f9); }
+  .btn-speed { background: linear-gradient(135deg, #00b0ff, #00e5ff); color: #002f4b; }
+  .btn-cheat { background: linear-gradient(135deg, #ff1744, #ff4081); }
+  .btn-settings { background: linear-gradient(135deg, #00c853, #64dd17); color: #053300; }
+  .btn-cert {
+    background: linear-gradient(135deg, #ffab00, #ff3d00);
+    box-shadow: 0 6px 18px rgba(255, 61, 0, 0.45);
+  }
+  .btn-cert.locked {
+    background: linear-gradient(135deg, #78909c, #546e7a);
+    color: #eceff1;
+    box-shadow: none;
+  }
+
+  /* INTRO HERO BANNER */
+  .intro-hero {
+    background: linear-gradient(135deg, #6200ea 0%, #c51162 50%, #ff6d00 100%);
+    border-radius: 26px;
+    padding: 20px;
+    color: #ffffff;
+    margin-bottom: 18px;
+    border: 4px solid #ffea00;
+    box-shadow: 0 12px 28px rgba(98, 0, 234, 0.35);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .intro-text h2 {
+    margin: 0 0 6px;
+    font-size: 1.4rem;
+    color: #ffea00;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .intro-text p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+  .intro-badges {
+    display: flex;
+    gap: 10px;
+    font-size: 2.6rem;
+    background: rgba(255,255,255,0.18);
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: 2px solid rgba(255,255,255,0.5);
+  }
+
+  /* MENU CARDS */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 16px;
+  }
+  .game-card {
+    border-radius: 26px;
+    padding: 20px;
+    text-align: center;
+    color: #ffffff;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+    border: 4px solid #ffffff;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .game-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 16px 32px rgba(0,0,0,0.3);
+  }
+  .gc-1 { background: linear-gradient(145deg, #ff1744, #ff6d00); }
+  .gc-2 { background: linear-gradient(145deg, #aa00ff, #6200ea); }
+  .gc-3 { background: linear-gradient(145deg, #00b0ff, #00695c); }
+  .gc-4 { background: linear-gradient(145deg, #00c853, #2e7d32); }
+  .gc-5 { background: linear-gradient(145deg, #f50057, #ff9100); }
+
+  .game-icon {
+    font-size: 3.1rem;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
+  }
+  .game-card h3 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    font-weight: 900;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+  .game-card p {
+    margin: 0 0 14px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    opacity: 0.96;
+  }
+  .reward-badge {
+    display: inline-block;
+    background: #ffea00;
+    color: #3e1f00;
+    font-weight: 900;
+    font-size: 0.92rem;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 2.5px solid #ffffff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  .play-area {
+    background: linear-gradient(180deg, #ffffff 0%, #fff8e1 100%);
+    border-radius: 28px;
+    padding: 22px;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.25);
+    border: 4px solid #ffea00;
+  }
+  .play-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 1.05rem;
+    color: #4a148c;
+  }
+  .btn-back {
+    background: linear-gradient(135deg, #546e7a, #263238);
+    color: #ffffff;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .option-btn {
+    background: linear-gradient(145deg, #ffffff, #f3e5f5);
+    border: 3.5px solid #ab47bc;
+    border-radius: 20px;
+    padding: 16px 12px;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #2a0845;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    box-shadow: 0 5px 12px rgba(171, 71, 188, 0.2);
+  }
+  .option-btn:hover {
+    background: linear-gradient(145deg, #fffde7, #ffe082);
+    border-color: #ff6d00;
+    transform: translateY(-3px);
+  }
+  .option-btn.correct {
+    background: linear-gradient(135deg, #00e676, #00c853) !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 18px rgba(0, 200, 83, 0.5);
+  }
+  .option-btn.wrong {
+    background: linear-gradient(135deg, #ff1744, #d50000) !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+  }
+
+  .prompt-box {
+    background: linear-gradient(135deg, #7c4dff 0%, #f50057 55%, #ff9100 100%);
+    border: 4px solid #ffea00;
+    border-radius: 22px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 16px;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(245, 0, 87, 0.3);
+  }
+  .big-word {
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: #ffea00;
+    margin: 8px 0;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .speak-btn {
+    background: linear-gradient(135deg, #00e676, #00b0ff);
+    color: #00251a;
+    border: 3px solid #ffffff;
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-size: 1.02rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(0, 176, 255, 0.45);
+  }
+
+  .word-bank, .answer-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 60px;
+    padding: 12px;
+    border-radius: 18px;
+    justify-content: center;
+    align-items: center;
+  }
+  .answer-line {
+    background: #fff9c4;
+    border: 3px dashed #ff6d00;
+    margin-bottom: 14px;
+  }
+  .word-bank {
+    background: #ede7f6;
+    border: 3px solid #7c4dff;
+  }
+  .chip {
+    background: linear-gradient(135deg, #ff4081, #7c4dff);
+    border: 2.5px solid #ffffff;
+    color: #ffffff;
+    padding: 9px 16px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 1.08rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+  }
+  .chip.used { opacity: 0.3; pointer-events: none; }
+
+  .story-pages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 18px;
+  }
+  .story-page {
+    border-radius: 22px;
+    padding: 18px;
+    border: 4px solid #ff1744;
+    background: linear-gradient(180deg, #ffe082 0%, #fff8e1 100%);
+  }
+  .story-page.page2 {
+    border-color: #00b0ff;
+    background: linear-gradient(180deg, #b3e5fc 0%, #e1f5fe 100%);
+  }
+  .line-item {
+    background: #ffffff;
+    border: 2.5px solid #ff80ab;
+    border-radius: 16px;
+    padding: 11px 14px;
+    margin-bottom: 9px;
+    cursor: pointer;
+    transition: transform 0.12s, border-color 0.12s;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+  }
+  .line-item:hover { border-color: #6200ea; transform: scale(1.02); }
+  .line-en { font-weight: 900; font-size: 1.08rem; color: #311b92; }
+  .line-ru { font-size: 0.92rem; font-weight: 700; color: #ad1457; margin-top: 4px; }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 16, 60, 0.78);
+    z-index: 1000;
+    padding: 14px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: linear-gradient(180deg, #ffffff 0%, #fce4ec 100%);
+    border-radius: 26px;
+    max-width: 800px;
+    width: 100%;
+    padding: 24px;
+    position: relative;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    border: 5px solid #ffea00;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .close-modal {
+    position: sticky;
+    top: 0;
+    float: right;
+    background: linear-gradient(135deg, #ff1744, #d50000);
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    border-radius: 14px;
+    padding: 7px 14px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  table.cheat-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  table.cheat-table th, table.cheat-table td {
+    border: 2px solid #f8bbd0;
+    padding: 9px 11px;
+    text-align: left;
+  }
+  table.cheat-table th {
+    background: linear-gradient(90deg, #aa00ff, #f50057);
+    color: #ffffff;
+    font-weight: 900;
+  }
+
+  /* Bright Certificate */
+  .cert-frame {
+    background: linear-gradient(135deg, #ffea00 0%, #ff9100 25%, #ff1744 55%, #aa00ff 85%, #00b0ff 100%);
+    border-radius: 26px;
+    padding: 10px;
+    box-shadow: 0 14px 36px rgba(255, 23, 68, 0.4);
+  }
+  .cert-inner {
+    background: linear-gradient(180deg, #fffde7 0%, #ffffff 50%, #fce4ec 100%);
+    border: 5px dashed #ff6d00;
+    border-radius: 20px;
+    padding: 26px 20px;
+    text-align: center;
+  }
+  .cert-title {
+    font-size: 2.1rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, #d50000, #aa00ff, #0091ea);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 6px 0;
+    text-transform: uppercase;
+  }
+  .cert-student {
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: #6200ea;
+    background: #fff9c4;
+    border: 3px solid #ffab00;
+    border-radius: 16px;
+    display: inline-block;
+    padding: 6px 28px;
+    margin: 12px 0;
+  }
+  .feedback-toast {
+    text-align: center;
+    font-weight: 900;
+    font-size: 1.18rem;
+    min-height: 30px;
+    margin-top: 12px;
+  }
+
+  @media print {
+    body * { visibility: hidden; }
+    #certPrintArea, #certPrintArea * { visibility: visible; }
+    #certPrintArea {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+    }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header-card">
+    <div class="title-row">
+      <div class="title-box">
+        <h1>🐭✨ Spotlight 2 • Town Mouse & Country Mouse</h1>
+        <p>Module 1 (pp. 40–41) • Яркий музыкальный тренажёр с сертификатом</p>
+      </div>
+      <div class="star-panel">
+        <span>⭐ Звёзды: <span id="starCount">0</span> / <span id="thresholdLabel">200</span></span>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <div class="controls-bar">
+      <button class="btn btn-music" id="musicBtn" onclick="toggleMusic()">🎵 Музыка: ВЫКЛ</button>
+      <button class="btn btn-speed" id="speedBtn" onclick="toggleSpeed()">🐇 Скорость речи: 1.0x</button>
+      <button class="btn btn-cheat" onclick="openModal('cheatModal')">📖 Шпаргалка</button>
+      <button class="btn btn-settings" onclick="openModal('settingsModal')">⚙️ Настройки</button>
+      <button class="btn btn-cert locked" id="certBtn" onclick="openCert()">🔒 Сертификат (0/200)</button>
+    </div>
+  </div>
+
+  <!-- MAIN MENU -->
+  <div id="menuScreen" class="screen active">
+    <div class="intro-hero">
+      <div class="intro-text">
+        <h2>🌟 Приключение Городского и Деревенского мышат!</h2>
+        <p>Выполняй яркие задания, слушай английскую озвучку, собирай звёзды и открой именной праздничный сертификат!</p>
+      </div>
+      <div class="intro-badges">🌾🐭 🏡 🏙️🐭</div>
+    </div>
+
+    <div class="menu-grid">
+      <div class="game-card gc-1" onclick="startGame(1)">
+        <div class="game-icon">🏡</div>
+        <h3>1. Словарь мышат</h3>
+        <p>Слушай английские слова из сказки и выбирай правильную картинку и перевод.</p>
+        <span class="reward-badge">+10 ⭐ за слово</span>
+      </div>
+
+      <div class="game-card gc-2" onclick="startGame(2)">
+        <div class="game-icon">🐭</div>
+        <h3>2. Кто это сказал?</h3>
+        <p>Определи, кому принадлежит фраза: Городскому мышонку или Деревенскому!</p>
+        <span class="reward-badge">+15 ⭐ за ответ</span>
+      </div>
+
+      <div class="game-card gc-3" onclick="startGame(3)">
+        <div class="game-icon">🛋️</div>
+        <h3>3. Обустрой домик</h3>
+        <p>Помоги Деревенскому мышонку найти стол, стул и комнаты, о которых спрашивает гость.</p>
+        <span class="reward-badge">+15 ⭐ за предмет</span>
+      </div>
+
+      <div class="game-card gc-4" onclick="startGame(4)">
+        <div class="game-icon">🧩</div>
+        <h3>4. Собери фразу</h3>
+        <p>Составь предложения из сказки по порядку слов и послушай озвучку.</p>
+        <span class="reward-badge">+20 ⭐ за фразу</span>
+      </div>
+
+      <div class="game-card gc-5" onclick="startGame(5)">
+        <div class="game-icon">📖</div>
+        <h3>5. Читаем сказку (с. 40–41)</h3>
+        <p>Нажимай на реплики героев на обеих страницах, слушай чтение и получи бонус!</p>
+        <span class="reward-badge">+25 ⭐ за чтение</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME 1: VOCABULARY -->
+  <div id="game1Screen" class="screen">
+    <div class="play-area">
+      <div class="play-top">
+        <button class="btn btn-back" onclick="showMenu()">⬅ В меню</button>
+        <strong>🏡 Игра 1: Словарь мышат</strong>
+        <span id="g1Counter">Вопрос 1</span>
+      </div>
+      <div class="prompt-box">
+        <div>Нажми на кнопку, послушай слово и выбери перевод:</div>
+        <div class="big-word" id="g1Word">house</div>
+        <button class="speak-btn" onclick="speakCurrentG1()">🔊 Послушать слово</button>
+      </div>
+      <div class="options-grid" id="g1Options"></div>
+      <div class="feedback-toast" id="g1Feedback"></div>
+    </div>
+  </div>
+
+  <!-- GAME 2: WHO SAID IT -->
+  <div id="game2Screen" class="screen">
+    <div class="play-area">
+      <div class="play-top">
+        <button class="btn btn-back" onclick="showMenu()">⬅ В меню</button>
+        <strong>🐭 Игра 2: Кто это сказал?</strong>
+        <span id="g2Counter">Вопрос 1</span>
+      </div>
+      <div class="prompt-box">
+        <div>Прочитай и послушай реплику из сказки:</div>
+        <div class="big-word" id="g2Quote" style="font-size:1.45rem;">"Welcome to my house!"</div>
+        <button class="speak-btn" onclick="speakCurrentG2()">🔊 Озвучить фразу</button>
+      </div>
+      <div class="options-grid">
+        <button class="option-btn" id="btnCountry" onclick="checkG2('country')">
+          <div style="font-size:2.7rem;">🌾🐭</div>
+          <div>Country Mouse</div>
+          <div style="font-size:0.9rem;color:#6a1b9a;">Деревенский мышонок</div>
+        </button>
+        <button class="option-btn" id="btnTown" onclick="checkG2('town')">
+          <div style="font-size:2.7rem;">🏙️🐭</div>
+          <div>Town Mouse</div>
+          <div style="font-size:0.9rem;color:#6a1b9a;">Городской мышонок</div>
+        </button>
+      </div>
+      <div class="feedback-toast" id="g2Feedback"></div>
+    </div>
+  </div>
+
+  <!-- GAME 3: FURNISH THE HOUSE -->
+  <div id="game3Screen" class="screen">
+    <div class="play-area">
+      <div class="play-top">
+        <button class="btn btn-back" onclick="showMenu()">⬅ В меню</button>
+        <strong>🛋️ Игра 3: Чего не хватает в домике?</strong>
+        <span id="g3Counter">Задание 1</span>
+      </div>
+      <div class="prompt-box">
+        <div style="font-size:1.1rem;font-weight:800;color:#ffffff;">🏙️🐭 Городской мышонок спрашивает:</div>
+        <div class="big-word" id="g3Question">Where's the table?</div>
+        <button class="speak-btn" onclick="speakCurrentG3()">🔊 Послушать вопрос</button>
+      </div>
+      <div class="options-grid" id="g3Options"></div>
+      <div class="feedback-toast" id="g3Feedback"></div>
+    </div>
+  </div>
+
+  <!-- GAME 4: SENTENCE BUILDER -->
+  <div id="game4Screen" class="screen">
+    <div class="play-area">
+      <div class="play-top">
+        <button class="btn btn-back" onclick="showMenu()">⬅ В меню</button>
+        <strong>🧩 Игра 4: Собери фразу</strong>
+        <span id="g4Counter">Фраза 1</span>
+      </div>
+      <div class="prompt-box">
+        <div>Собери английскую фразу по переводу:</div>
+        <div class="big-word" id="g4RuHint" style="font-size:1.4rem;">Добро пожаловать в мой дом!</div>
+        <button class="speak-btn" onclick="speakCurrentG4()">🔊 Подсказка (озвучка)</button>
+      </div>
+      <div class="answer-line" id="g4Answer"></div>
+      <div class="word-bank" id="g4Bank"></div>
+      <div style="text-align:center;margin-top:14px;">
+        <button class="btn btn-settings" onclick="resetG4Sentence()">🔄 Сбросить</button>
+        <button class="btn btn-cert" onclick="checkG4Sentence()">✅ Проверить</button>
+      </div>
+      <div class="feedback-toast" id="g4Feedback"></div>
+    </div>
+  </div>
+
+  <!-- GAME 5: INTERACTIVE STORY -->
+  <div id="game5Screen" class="screen">
+    <div class="play-area">
+      <div class="play-top">
+        <button class="btn btn-back" onclick="showMenu()">⬅ В меню</button>
+        <strong>📖 Сказка: Town Mouse & Country Mouse (pp. 40–41)</strong>
+        <button class="btn btn-cheat" onclick="toggleStoryRu()">👁️ Перевод: ВКЛ/ВЫКЛ</button>
+      </div>
+      <p style="text-align:center;margin-top:0;color:#4a148c;font-weight:700;">Нажимай на любую строчку, чтобы услышать правильное английское произношение!</p>
+      <div class="story-pages">
+        <div class="story-page">
+          <h3 style="margin-top:0;color:#b71c1c;">🌾 Страница 40 • Country Mouse</h3>
+          <div id="page40Lines"></div>
+        </div>
+        <div class="story-page page2">
+          <h3 style="margin-top:0;color:#01579b;">🏙️ Страница 41 • Town Mouse</h3>
+          <div id="page41Lines"></div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:18px;">
+        <button class="btn btn-cert" id="claimStoryBtn" onclick="claimStoryStars()">⭐ Я прочитал(а) сказку! (+25 звёзд)</button>
+      </div>
+      <div class="feedback-toast" id="g5Feedback"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CHEAT SHEET MODAL ("ШПАРГАЛКА") -->
+<div class="modal-overlay" id="cheatModal">
+  <div class="modal-box">
+    <button class="close-modal" onclick="closeModal('cheatModal')">✖ Закрыть</button>
+    <h2 style="margin-top:0;color:#aa00ff;">📖 Шпаргалка • Town Mouse & Country Mouse (с. 40–41)</h2>
+    <p style="font-weight:700;color:#4a148c;">Нажми на значок 🔊, чтобы послушать слово или фразу.</p>
+    <table class="cheat-table">
+      <thead>
+        <tr>
+          <th>Слово / Фраза</th>
+          <th>Транскрипция</th>
+          <th>Перевод</th>
+          <th>Звук</th>
+        </tr>
+      </thead>
+      <tbody id="cheatTableBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal-box" style="max-width:500px;">
+    <button class="close-modal" onclick="closeModal('settingsModal')">✖ Закрыть</button>
+    <h2 style="margin-top:0;color:#4a148c;">⚙️ Настройки тренажёра и сертификата</h2>
+    <div style="margin-bottom:12px;">
+      <label style="font-weight:800;display:block;margin-bottom:4px;">Имя ученика для сертификата:</label>
+      <input type="text" id="studentNameInput" placeholder="Например: Амина" style="width:100%;padding:11px;border-radius:14px;border:3px solid #ab47bc;font-size:1rem;font-weight:700;">
+    </div>
+    <div style="margin-bottom:12px;">
+      <label style="font-weight:800;display:block;margin-bottom:4px;">Заголовок сертификата:</label>
+      <input type="text" id="certTitleInput" value="СЕРТИФИКАТ ЗНАТОКА SPOTLIGHT 2" style="width:100%;padding:11px;border-radius:14px;border:3px solid #ab47bc;font-size:1rem;font-weight:700;">
+    </div>
+    <div style="margin-bottom:16px;">
+      <label style="font-weight:800;display:block;margin-bottom:4px;">Порог звёзд для открытия сертификата:</label>
+      <input type="number" id="thresholdInput" value="200" min="50" max="1000" step="10" style="width:100%;padding:11px;border-radius:14px;border:3px solid #ab47bc;font-size:1rem;font-weight:700;">
+    </div>
+    <button class="btn btn-cert" style="width:100%;justify-content:center;" onclick="saveSettings()">💾 Сохранить настройки</button>
+  </div>
+</div>
+
+<!-- CERTIFICATE MODAL -->
+<div class="modal-overlay" id="certModal">
+  <div class="modal-box" style="max-width:740px;">
+    <button class="close-modal no-print" onclick="closeModal('certModal')">✖ Закрыть</button>
+    <div id="certPrintArea">
+      <div class="cert-frame">
+        <div class="cert-inner">
+          <div style="font-size:2.8rem;">🏆🐭🌟🐭🏆</div>
+          <div class="cert-title" id="certDisplayTitle">СЕРТИФИКАТ ЗНАТОКА SPOTLIGHT 2</div>
+          <div style="font-size:1.1rem;color:#ad1457;font-weight:800;">Настоящим праздничным сертификатом награждается</div>
+          <div class="cert-student" id="certDisplayName">Юный знаток английского</div>
+          <p style="font-size:1.08rem;line-height:1.55;max-width:560px;margin:10px auto;color:#1a103c;font-weight:700;">
+            за блестящее прохождение интерактивного модуля<br>
+            <span style="color:#d50000;font-weight:900;">«Town Mouse & Country Mouse» (Spotlight 2, Module 1, pp. 40–41)</span><br>
+            и успешное выполнение всех заданий по лексике и чтению!
+          </p>
+          <div style="font-size:1.35rem;font-weight:900;color:#e65100;margin:12px 0;">
+            Набрано звёзд: ⭐ <span id="certDisplayStars">200</span>
+          </div>
+          <div style="font-size:0.95rem;font-weight:700;color:#4a148c;" id="certDisplayDate"></div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:16px;" class="no-print">
+      <button class="btn btn-cert" onclick="window.print()">🖨️ Распечатать / Сохранить в PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const VOCAB = [
+    { en: "Town Mouse", tr: "[taʊn maʊs] (таун маус)", ru: "Городской мышонок", emoji: "🏙️🐭" },
+    { en: "Country Mouse", tr: "[ˈkʌntri maʊs] (кантри маус)", ru: "Деревенский мышонок", emoji: "🌾🐭" },
+    { en: "house", tr: "[haʊs] (хаус)", ru: "дом", emoji: "🏡" },
+    { en: "small", tr: "[smɔːl] (смоол)", ru: "маленький", emoji: "🤏" },
+    { en: "nice", tr: "[naɪs] (найс)", ru: "милый, хороший", emoji: "😊" },
+    { en: "mice", tr: "[maɪs] (майс)", ru: "мыши (мышата)", emoji: "🐭🐭" },
+    { en: "bare", tr: "[beə] (беэ)", ru: "пустой, голый", emoji: "📦" },
+    { en: "table", tr: "[ˈteɪbl] (тэйбл)", ru: "стол", emoji: "🪵" },
+    { en: "chair", tr: "[tʃeə] (чеэ)", ru: "стул", emoji: "🪑" },
+    { en: "bedroom", tr: "[ˈbedruːm] (бедрум)", ru: "спальня", emoji: "🛏️" },
+    { en: "bathroom", tr: "[ˈbɑːθruːm] (басрум)", ru: "ванная", emoji: "🛁" },
+    { en: "kitchen", tr: "[ˈkɪtʃɪn] (китчин)", ru: "кухня", emoji: "🍳" },
+    { en: "home", tr: "[həʊm] (хоум)", ru: "дом, домой", emoji: "🏠" }
+  ];
+
+  const QUOTES = [
+    { text: "Hello, Town Mouse.", who: "country" },
+    { text: "Welcome to my house!", who: "country" },
+    { text: "It's very small, but it's very nice.", who: "country" },
+    { text: "A lovely house for two small mice!", who: "country" },
+    { text: "Oh no! It's very bare!", who: "town" },
+    { text: "Where's the table?", who: "town" },
+    { text: "Where's the chair?", who: "town" },
+    { text: "No bedroom, no bathroom, no kitchen — oh, dear!", who: "town" },
+    { text: "I want to go home!", who: "town" },
+    { text: "I don't like it here!", who: "town" }
+  ];
+
+  const FURNISH_ITEMS = [
+    { q: "Where's the table?", target: "table", label: "Стол (table)", emoji: "🪵" },
+    { q: "Where's the chair?", target: "chair", label: "Стул (chair)", emoji: "🪑" },
+    { q: "No bedroom!", target: "bedroom", label: "Спальня (bedroom)", emoji: "🛏️" },
+    { q: "No bathroom!", target: "bathroom", label: "Ванная (bathroom)", emoji: "🛁" },
+    { q: "No kitchen!", target: "kitchen", label: "Кухня (kitchen)", emoji: "🍳" }
+  ];
+
+  const SENTENCES = [
+    { en: "Welcome to my house!", ru: "Добро пожаловать в мой дом!", words: ["Welcome", "to", "my", "house!"] },
+    { en: "It's very small, but it's very nice.", ru: "Он очень маленький, но очень милый.", words: ["It's", "very", "small,", "but", "it's", "very", "nice."] },
+    { en: "Oh no! It's very bare!", ru: "О нет! Здесь совсем пусто!", words: ["Oh", "no!", "It's", "very", "bare!"] },
+    { en: "Where's the table?", ru: "Где стол?", words: ["Where's", "the", "table?"] },
+    { en: "Where's the chair?", ru: "Где стул?", words: ["Where's", "the", "chair?"] },
+    { en: "I want to go home!", ru: "Я хочу пойти домой!", words: ["I", "want", "to", "go", "home!"] },
+    { en: "I don't like it here!", ru: "Мне здесь не нравится!", words: ["I", "don't", "like", "it", "here!"] }
+  ];
+
+  const STORY_P40 = [
+    { en: "Hello, Town Mouse.", ru: "Привет, Городской мышонок." },
+    { en: "Welcome to my house!", ru: "Добро пожаловать в мой дом!" },
+    { en: "It's very small, but it's very nice.", ru: "Он очень маленький, но очень милый." },
+    { en: "A lovely house", ru: "Прекрасный домик" },
+    { en: "For two small mice!", ru: "Для двух маленьких мышат!" }
+  ];
+
+  const STORY_P41 = [
+    { en: "Oh no! It's very bare!", ru: "О нет! Здесь совсем пусто!" },
+    { en: "Where's the table?", ru: "Где стол?" },
+    { en: "Where's the chair?", ru: "Где стул?" },
+    { en: "No bedroom, no bathroom,", ru: "Ни спальни, ни ванной," },
+    { en: "No kitchen — oh, dear!", ru: "Ни кухни — о боже!" },
+    { en: "I want to go home,", ru: "Я хочу пойти домой," },
+    { en: "I don't like it here!", ru: "Мне здесь не нравится!" }
+  ];
+
+  let stars = 0;
+  let threshold = 200;
+  let studentName = "Юный знаток английского";
+  let certTitle = "СЕРТИФИКАТ ЗНАТОКА SPOTLIGHT 2";
+  let speechRate = 1.0;
+  let storyRuVisible = true;
+  let storyClaimed = false;
+
+  let selectedVoice = null;
+  function loadVoices() {
+    const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+    selectedVoice = voices.find(v => v.lang.includes('en-GB') && v.name.includes('Female'))
+                 || voices.find(v => v.lang.includes('en-GB'))
+                 || voices.find(v => v.lang.includes('en-US'))
+                 || voices.find(v => v.lang.startsWith('en'));
+  }
+  if (window.speechSynthesis) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function speakText(text) {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    if (selectedVoice) utter.voice = selectedVoice;
+    utter.lang = 'en-GB';
+    utter.rate = speechRate;
+    utter.pitch = 1.12;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function toggleSpeed() {
+    speechRate = speechRate === 1.0 ? 0.72 : 1.0;
+    document.getElementById('speedBtn').textContent = speechRate === 1.0 ? "🐇 Скорость речи: 1.0x" : "🐢 Скорость речи: 0.7x";
+  }
+
+  let audioCtx = null;
+  let musicPlaying = false;
+  let musicTimer = null;
+  const melody = [
+    523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46,
+    523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 659.25, 587.33
+  ];
+  let noteIdx = 0;
+
+  function playNote(freq, dur = 0.25) {
+    if (!audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.045, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  }
+
+  function toggleMusic() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    musicPlaying = !musicPlaying;
+    const btn = document.getElementById('musicBtn');
+    if (musicPlaying) {
+      btn.textContent = "🎵 Музыка: ВКЛ";
+      musicTimer = setInterval(() => {
+        playNote(melody[noteIdx % melody.length], 0.28);
+        noteIdx++;
+      }, 330);
+    } else {
+      btn.textContent = "🎵 Музыка: ВЫКЛ";
+      clearInterval(musicTimer);
+    }
+  }
+
+  function playSfx(good) {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (good) {
+      playNote(523.25, 0.14);
+      setTimeout(() => playNote(659.25, 0.14), 95);
+      setTimeout(() => playNote(783.99, 0.25), 190);
+    } else {
+      playNote(220, 0.25);
+    }
+  }
+
+  function addStars(pts) {
+    stars += pts;
+    updateUI();
+  }
+
+  function updateUI() {
+    document.getElementById('starCount').textContent = stars;
+    document.getElementById('thresholdLabel').textContent = threshold;
+    const pct = Math.min(100, Math.round((stars / threshold) * 100));
+    document.getElementById('progressBar').style.width = pct + "%";
+    const certBtn = document.getElementById('certBtn');
+    if (stars >= threshold) {
+      certBtn.classList.remove('locked');
+      certBtn.textContent = "🏆 Открыть Сертификат!";
+    } else {
+      certBtn.classList.add('locked');
+      certBtn.textContent = `🔒 Сертификат (${stars}/${threshold})`;
+    }
+  }
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+  function showMenu() { showScreen('menuScreen'); }
+
+  function startGame(num) {
+    if (num === 1) { initG1(); showScreen('game1Screen'); }
+    if (num === 2) { initG2(); showScreen('game2Screen'); }
+    if (num === 3) { initG3(); showScreen('game3Screen'); }
+    if (num === 4) { initG4(); showScreen('game4Screen'); }
+    if (num === 5) { initG5(); showScreen('game5Screen'); }
+  }
+
+  let g1Idx = 0;
+  let g1Order = [];
+  function initG1() {
+    g1Order = [...VOCAB].sort(() => Math.random() - 0.5);
+    g1Idx = 0;
+    renderG1();
+  }
+  function renderG1() {
+    const item = g1Order[g1Idx % g1Order.length];
+    document.getElementById('g1Counter').textContent = `Слово ${(g1Idx % g1Order.length) + 1} из ${g1Order.length}`;
+    document.getElementById('g1Word').textContent = item.en;
+    document.getElementById('g1Feedback').textContent = "";
+    speakText(item.en);
+
+    const distractors = VOCAB.filter(v => v.en !== item.en).sort(() => Math.random() - 0.5).slice(0, 3);
+    const choices = [item, ...distractors].sort(() => Math.random() - 0.5);
+    const box = document.getElementById('g1Options');
+    box.innerHTML = "";
+    choices.forEach(ch => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.innerHTML = `<div style="font-size:2.3rem;">${ch.emoji}</div><div>${ch.ru}</div>`;
+      btn.onclick = () => {
+        if (ch.en === item.en) {
+          btn.classList.add('correct');
+          playSfx(true);
+          addStars(10);
+          document.getElementById('g1Feedback').innerHTML = `<span style="color:#00c853;">🎉 Верно! +10 ⭐</span>`;
+          setTimeout(() => { g1Idx++; renderG1(); }, 950);
+        } else {
+          btn.classList.add('wrong');
+          playSfx(false);
+          document.getElementById('g1Feedback').innerHTML = `<span style="color:#d50000;">Попробуй ещё раз!</span>`;
+        }
+      };
+      box.appendChild(btn);
+    });
+  }
+  function speakCurrentG1() { speakText(g1Order[g1Idx % g1Order.length].en); }
+
+  let g2Idx = 0;
+  let g2Order = [];
+  function initG2() {
+    g2Order = [...QUOTES].sort(() => Math.random() - 0.5);
+    g2Idx = 0;
+    renderG2();
+  }
+  function renderG2() {
+    const q = g2Order[g2Idx % g2Order.length];
+    document.getElementById('g2Counter').textContent = `Фраза ${(g2Idx % g2Order.length) + 1} из ${g2Order.length}`;
+    document.getElementById('g2Quote').textContent = `"${q.text}"`;
+    document.getElementById('g2Feedback').textContent = "";
+    document.getElementById('btnCountry').className = "option-btn";
+    document.getElementById('btnTown').className = "option-btn";
+    speakText(q.text);
+  }
+  function speakCurrentG2() { speakText(g2Order[g2Idx % g2Order.length].text); }
+  function checkG2(choice) {
+    const q = g2Order[g2Idx % g2Order.length];
+    const btn = document.getElementById(choice === 'country' ? 'btnCountry' : 'btnTown');
+    if (choice === q.who) {
+      btn.classList.add('correct');
+      playSfx(true);
+      addStars(15);
+      document.getElementById('g2Feedback').innerHTML = `<span style="color:#00c853;">🌟 Отлично! +15 ⭐</span>`;
+      setTimeout(() => { g2Idx++; renderG2(); }, 1000);
+    } else {
+      btn.classList.add('wrong');
+      playSfx(false);
+      document.getElementById('g2Feedback').innerHTML = `<span style="color:#d50000;">Не угадал(а), подумай ещё!</span>`;
+    }
+  }
+
+  let g3Idx = 0;
+  function initG3() {
+    g3Idx = 0;
+    renderG3();
+  }
+  function renderG3() {
+    const item = FURNISH_ITEMS[g3Idx % FURNISH_ITEMS.length];
+    document.getElementById('g3Counter').textContent = `Предмет ${(g3Idx % FURNISH_ITEMS.length) + 1} из ${FURNISH_ITEMS.length}`;
+    document.getElementById('g3Question').textContent = item.q;
+    document.getElementById('g3Feedback').textContent = "";
+    speakText(item.q);
+
+    const box = document.getElementById('g3Options');
+    box.innerHTML = "";
+    [...FURNISH_ITEMS].sort(() => Math.random() - 0.5).forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.innerHTML = `<div style="font-size:2.4rem;">${opt.emoji}</div><div>${opt.label}</div>`;
+      btn.onclick = () => {
+        if (opt.target === item.target) {
+          btn.classList.add('correct');
+          playSfx(true);
+          addStars(15);
+          document.getElementById('g3Feedback').innerHTML = `<span style="color:#00c853;">🏡 Ура! Добавили в домик! +15 ⭐</span>`;
+          setTimeout(() => { g3Idx++; renderG3(); }, 950);
+        } else {
+          btn.classList.add('wrong');
+          playSfx(false);
+          document.getElementById('g3Feedback').innerHTML = `<span style="color:#d50000;">Мышонок просил другое!</span>`;
+        }
+      };
+      box.appendChild(btn);
+    });
+  }
+  function speakCurrentG3() { speakText(FURNISH_ITEMS[g3Idx % FURNISH_ITEMS.length].q); }
+
+  let g4Idx = 0;
+  let g4Selected = [];
+  function initG4() {
+    g4Idx = 0;
+    renderG4();
+  }
+  function renderG4() {
+    const s = SENTENCES[g4Idx % SENTENCES.length];
+    g4Selected = [];
+    document.getElementById('g4Counter').textContent = `Фраза ${(g4Idx % SENTENCES.length) + 1} из ${SENTENCES.length}`;
+    document.getElementById('g4RuHint').textContent = s.ru;
+    document.getElementById('g4Feedback').textContent = "";
+    document.getElementById('g4Answer').innerHTML = `<span style="color:#8d6e63;font-weight:700;">Нажимай на яркие слова снизу...</span>`;
+
+    const bank = document.getElementById('g4Bank');
+    bank.innerHTML = "";
+    const shuffled = s.words.map((w, i) => ({ w, i })).sort(() => Math.random() - 0.5);
+    shuffled.forEach(obj => {
+      const chip = document.createElement('button');
+      chip.className = 'chip';
+      chip.textContent = obj.w;
+      chip.id = `chip_${obj.i}`;
+      chip.onclick = () => {
+        chip.classList.add('used');
+        g4Selected.push(obj);
+        updateG4Answer();
+      };
+      bank.appendChild(chip);
+    });
+  }
+  function updateG4Answer() {
+    const ansBox = document.getElementById('g4Answer');
+    ansBox.innerHTML = "";
+    g4Selected.forEach((obj, pos) => {
+      const chip = document.createElement('button');
+      chip.className = 'chip';
+      chip.textContent = obj.w;
+      chip.onclick = () => {
+        g4Selected.splice(pos, 1);
+        document.getElementById(`chip_${obj.i}`).classList.remove('used');
+        updateG4Answer();
+      };
+      ansBox.appendChild(chip);
+    });
+  }
+  function resetG4Sentence() { renderG4(); }
+  function speakCurrentG4() { speakText(SENTENCES[g4Idx % SENTENCES.length].en); }
+  function checkG4Sentence() {
+    const s = SENTENCES[g4Idx % SENTENCES.length];
+    const built = g4Selected.map(o => o.w).join(" ");
+    if (built === s.words.join(" ")) {
+      playSfx(true);
+      addStars(20);
+      speakText(s.en);
+      document.getElementById('g4Feedback').innerHTML = `<span style="color:#00c853;">🎉 Супер! Фраза собрана верно! +20 ⭐</span>`;
+      setTimeout(() => { g4Idx++; renderG4(); }, 1400);
+    } else {
+      playSfx(false);
+      document.getElementById('g4Feedback').innerHTML = `<span style="color:#d50000;">Порядок слов пока не совпал. Послушай подсказку!</span>`;
+    }
+  }
+
+  function initG5() {
+    renderStoryList('page40Lines', STORY_P40);
+    renderStoryList('page41Lines', STORY_P41);
+  }
+  function renderStoryList(containerId, list) {
+    const box = document.getElementById(containerId);
+    box.innerHTML = "";
+    list.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'line-item';
+      div.innerHTML = `<div class="line-en">🔊 ${item.en}</div><div class="line-ru" style="display:${storyRuVisible ? 'block' : 'none'}">${item.ru}</div>`;
+      div.onclick = () => speakText(item.en);
+      box.appendChild(div);
+    });
+  }
+  function toggleStoryRu() {
+    storyRuVisible = !storyRuVisible;
+    initG5();
+  }
+  function claimStoryStars() {
+    if (storyClaimed) {
+      document.getElementById('g5Feedback').innerHTML = `<span style="color:#0277bd;">Бонус за чтение уже получен! Можешь тренировать произношение дальше.</span>`;
+      return;
+    }
+    storyClaimed = true;
+    playSfx(true);
+    addStars(25);
+    document.getElementById('g5Feedback').innerHTML = `<span style="color:#00c853;">📖 Молодец! +25 ⭐ за чтение сказки!</span>`;
+  }
+
+  function buildCheatTable() {
+    const tbody = document.getElementById('cheatTableBody');
+    tbody.innerHTML = "";
+    VOCAB.forEach(v => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${v.emoji} ${v.en}</strong></td>
+        <td>${v.tr}</td>
+        <td>${v.ru}</td>
+        <td><button class="speak-btn" style="padding:5px 12px;" onclick="speakText('${v.en.replace(/'/g, "\\'")}')">🔊</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  function saveSettings() {
+    const nameVal = document.getElementById('studentNameInput').value.trim();
+    const titleVal = document.getElementById('certTitleInput').value.trim();
+    const thrVal = parseInt(document.getElementById('thresholdInput').value, 10);
+    if (nameVal) studentName = nameVal;
+    if (titleVal) certTitle = titleVal;
+    if (!isNaN(thrVal) && thrVal >= 50) threshold = thrVal;
+    updateUI();
+    closeModal('settingsModal');
+  }
+
+  function openCert() {
+    if (stars < threshold) {
+      alert(`Для открытия сертификата нужно набрать ${threshold} звёзд! Сейчас у тебя ${stars} ⭐.`);
+      return;
+    }
+    document.getElementById('certDisplayTitle').textContent = certTitle;
+    document.getElementById('certDisplayName').textContent = studentName;
+    document.getElementById('certDisplayStars').textContent = stars;
+    const now = new Date();
+    document.getElementById('certDisplayDate').textContent = "Дата выдачи: " + now.toLocaleDateString('ru-RU');
+    openModal('certModal');
+  }
+
+  buildCheatTable();
+  updateUI();
+</script>
+</body>
+</html>
